@@ -8,12 +8,10 @@ async function main() {
   const [deployer] = await ethers.getSigners();
   const network = await ethers.provider.getNetwork();
   const owner = process.env.OWNER || deployer.address;
-  const agentID = process.env.AGENT_ID_REGISTRY;
-  if (!agentID) throw new Error("AGENT_ID_REGISTRY is required");
   const minter = process.env.PET_NFT_MINTER || deployer.address;
 
   const Pet = await ethers.getContractFactory("PetNFT");
-  const pet = await Pet.deploy(agentID, minter, owner);
+  const pet = await Pet.deploy(minter, owner);
   await pet.waitForDeployment();
   const address = await pet.getAddress();
   const baseURI = process.env.PET_NFT_BASE_URI || "https://app.symbiverse.fun/pet/";
@@ -21,7 +19,6 @@ async function main() {
   const out = {
     network: network.name,
     chainId: Number(network.chainId),
-    agentID,
     petNFT: address,
     minter,
     baseURI,

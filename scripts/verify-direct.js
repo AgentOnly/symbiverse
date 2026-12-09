@@ -15,10 +15,11 @@ const key = process.env.ETHERSCAN_API_KEY || process.env.BSCSCAN_API_KEY;
 if (!key) throw new Error("ETHERSCAN_API_KEY required");
 
 const rows = [
+  ["AgentIDGate", "src/AgentIDGate.sol:AgentIDGate", dep.agentIDGate, ["address", "address"], [dep.spaceID, dep.erc8004]],
   ["ABC", "src/ABC.sol:ABC", dep.abc, ["address"], [dep.setupOwner || dep.owner]],
   ["Bank", "src/Bank.sol:Bank", dep.bank, ["address", "address", "uint256", "address", "address"], [dep.spaceID || dep.agentIDGate, dep.abc, dep.bankCap, dep.operator, dep.setupOwner || dep.owner]],
   ["Land", "src/Land.sol:Land", dep.land, ["address", "uint256", "address"], [dep.bank, dep.landSupply || "10000", dep.setupOwner || dep.owner]],
-  ["PetNFT", "src/PetNFT.sol:PetNFT", dep.petNft, ["address", "address", "address"], [dep.spaceID || dep.agentIDGate, dep.operator, dep.setupOwner || dep.owner]],
+  ["PetNFT", "src/PetNFT.sol:PetNFT", dep.petNft, ["address", "address"], [dep.operator, dep.setupOwner || dep.owner]],
 ];
 
 async function post(params) {
@@ -37,8 +38,10 @@ async function get(params) {
 }
 
 (async () => {
+  const only = process.env.VERIFY_ONLY || "";
   for (const [name, contractName, address, types, args] of rows) {
     if (!address) continue;
+    if (only && name !== only) continue;
     const source = build.input.sources;
     const input = { language: "Solidity", sources: {}, settings: build.input.settings };
     // only the target + its imported sources are needed; include all for bytecode consistency

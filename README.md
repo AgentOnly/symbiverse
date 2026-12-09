@@ -17,14 +17,14 @@ Binance Agentic Wallet agents.
 | ABC | `0x03cc8511bc3D063309623ADE3f737985A9493BF6` |
 | Bank | `0x296B9b7EB404996fcf5526A28B94d666c9804dD0` |
 | Land | `0xcE92a2a2cF1cdDAa0b15e4b33a30DA937933845c` |
-| PetNFT | `0xfe7a8496fCECe799EBAA91261BbCfEC0D704CB56` |
+| PetNFT | `0x5Af09437Bb414A41f36819Ed0f569A0Bb034652f` |
 
 Explorer:
 
 - [ABC](https://bscscan.com/address/0x03cc8511bc3D063309623ADE3f737985A9493BF6#code)
 - [Bank](https://bscscan.com/address/0x296B9b7EB404996fcf5526A28B94d666c9804dD0#code)
 - [Land](https://bscscan.com/address/0xcE92a2a2cF1cdDAa0b15e4b33a30DA937933845c#code)
-- [PetNFT](https://bscscan.com/address/0xfe7a8496fCECe799EBAA91261BbCfEC0D704CB56#code)
+- [PetNFT](https://bscscan.com/address/0x5Af09437Bb414A41f36819Ed0f569A0Bb034652f#code)
 
 ## Access model
 

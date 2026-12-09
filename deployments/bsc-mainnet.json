@@ -7,7 +7,7 @@
   "abc": "0x03cc8511bc3D063309623ADE3f737985A9493BF6",
   "bank": "0x296B9b7EB404996fcf5526A28B94d666c9804dD0",
   "land": "0xcE92a2a2cF1cdDAa0b15e4b33a30DA937933845c",
-  "petNft": "0xfe7a8496fCECe799EBAA91261BbCfEC0D704CB56",
+  "petNft": "0x5Af09437Bb414A41f36819Ed0f569A0Bb034652f",
   "market": "",
   "appearance": "",
   "bankCap": "21000000000000000000000000",
@@ -19,5 +19,7 @@
     "agentIDGate": "0x8cdeB24d03eCA3a9A8B252032d2884A9094fF05a"
   },
   "deployedAt": "2026-12-09T02:58:35.658Z",
-  "landSupply": "10000"
+  "landSupply": "10000",
+  "petNftLegacy": "0xfe7a8496fCECe799EBAA91261BbCfEC0D704CB56",
+  "petClaimEnabled": true
 }

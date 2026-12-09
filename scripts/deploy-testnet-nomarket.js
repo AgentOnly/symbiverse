@@ -35,7 +35,7 @@ async function main() {
   console.log("Land", await land.getAddress());
 
   const Pet = await ethers.getContractFactory("PetNFT");
-  const pet = await Pet.deploy(mockAgent, operator, owner);
+  const pet = await Pet.deploy(operator, owner);
   await pet.waitForDeployment();
   const petBaseURI = process.env.PET_NFT_BASE_URI || "https://app.symbiverse.fun/pet/";
   await (await pet.setBaseURI(petBaseURI)).wait();

@@ -31,7 +31,7 @@ async function main() {
   await verify("Land", dep.land, [dep.bank, 10000, owner]);
   if (dep.appearance) await verify("AppearanceNFT", dep.appearance, [owner, owner, 500]);
   if (dep.petNft) {
-    await verify("PetNFT", dep.petNft, [dep.mockAgentID, dep.operator, owner]);
+    await verify("PetNFT", dep.petNft, [dep.operator, owner]);
   }
   if (dep.market) {
     await verify("Marketplace", dep.market, [dep.appearance, dep.abc, owner, 250, owner]);

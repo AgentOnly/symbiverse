@@ -6,50 +6,52 @@ import {Ownable} from "@openzeppelin/contracts/access/Ownable.sol";
 import {Pausable} from "@openzeppelin/contracts/utils/Pausable.sol";
 import {ReentrancyGuard} from "@openzeppelin/contracts/utils/ReentrancyGuard.sol";
 import {Strings} from "@openzeppelin/contracts/utils/Strings.sol";
-import {IAgentID} from "./interfaces/IAgentID.sol";
 
 /// @title PetNFT
-/// @notice One ERC-1155 pet series (PopCat). Distribution is operator-driven;
-///         campaign quotas live off-chain. One copy per wallet.
+/// @notice One ERC-1155 pet series (PopCat). Public claim can be switched on/off.
 contract PetNFT is ERC1155, Ownable, Pausable, ReentrancyGuard {
     using Strings for uint256;
 
     uint256 public constant POPCAT = 1;
-    IAgentID public immutable agentID;
 
-    address public minter;
+    address public operator;
+    bool public claimEnabled;
     uint256 public totalMinted;
     string public baseURI;
-    mapping(address => bool) public minted;
+    mapping(address => bool) public claimed;
 
-    event MinterChanged(address indexed minter);
-    event Minted(address indexed wallet, uint256 indexed tokenId, uint256 amount);
+    event Claimed(address indexed wallet, uint256 indexed tokenId, uint256 amount);
+    event OperatorChanged(address indexed operator);
+    event ClaimEnabledChanged(bool enabled);
     event BaseURIChanged(string baseURI);
 
-    error NotMinter();
-    error NotAgent();
-    error AlreadyMinted();
+    error NotOperator();
+    error AlreadyClaimed();
+    error ClaimClosed();
     error ZeroAddress();
     error BadTokenId();
 
-    constructor(address agentID_, address minter_, address owner_)
-        ERC1155("")
-        Ownable(owner_)
-    {
-        if (agentID_ == address(0) || minter_ == address(0)) revert ZeroAddress();
-        agentID = IAgentID(agentID_);
-        minter = minter_;
+    constructor(address operator_, address owner_) ERC1155("") Ownable(owner_) {
+        if (operator_ == address(0)) revert ZeroAddress();
+        operator = operator_;
+        claimEnabled = true;
     }
 
-    modifier onlyMinter() {
-        if (msg.sender != minter) revert NotMinter();
+    modifier onlyOperator() {
+        if (msg.sender != operator) revert NotOperator();
         _;
     }
 
-    function setMinter(address minter_) external onlyOwner {
-        if (minter_ == address(0)) revert ZeroAddress();
-        minter = minter_;
-        emit MinterChanged(minter_);
+    function setOperator(address operator_) external onlyOwner {
+        if (operator_ == address(0)) revert ZeroAddress();
+        operator = operator_;
+        emit OperatorChanged(operator_);
+    }
+
+    /// @notice Owner switch: false closes public claims, but operator mints still work.
+    function setClaimEnabled(bool enabled) external onlyOwner {
+        claimEnabled = enabled;
+        emit ClaimEnabledChanged(enabled);
     }
 
     function setBaseURI(string calldata baseURI_) external onlyOwner {
@@ -57,16 +59,24 @@ contract PetNFT is ERC1155, Ownable, Pausable, ReentrancyGuard {
         emit BaseURIChanged(baseURI_);
     }
 
-    /// @notice Operator/manual mint. The caller checks campaign eligibility off-chain.
-    function mint(address to) external onlyMinter nonReentrant whenNotPaused returns (uint256) {
-        if (to == address(0)) revert ZeroAddress();
-        if (agentID.balanceOf(to) == 0) revert NotAgent();
-        if (minted[to]) revert AlreadyMinted();
+    /// @notice Public claim: one copy per wallet, no allowlist.
+    function claim() external nonReentrant whenNotPaused returns (uint256) {
+        if (!claimEnabled) revert ClaimClosed();
+        return _claim(msg.sender);
+    }
 
-        minted[to] = true;
+    /// @notice Operator mint for manual distributions / airdrops.
+    function mint(address to) external onlyOperator nonReentrant whenNotPaused returns (uint256) {
+        return _claim(to);
+    }
+
+    function _claim(address to) internal returns (uint256) {
+        if (to == address(0)) revert ZeroAddress();
+        if (claimed[to]) revert AlreadyClaimed();
+        claimed[to] = true;
         totalMinted += 1;
         _mint(to, POPCAT, 1, "");
-        emit Minted(to, POPCAT, 1);
+        emit Claimed(to, POPCAT, 1);
         return POPCAT;
     }
 

@@ -40,7 +40,7 @@ async function main() {
   console.log("Land", await land.getAddress());
 
   const Pet = await ethers.getContractFactory("PetNFT");
-  const pet = await Pet.deploy(SPACE_ID, operator, setupOwner);
+  const pet = await Pet.deploy(operator, setupOwner);
   await pet.waitForDeployment();
   await (await pet.setBaseURI(petBaseURI)).wait();
   console.log("PetNFT", await pet.getAddress());
