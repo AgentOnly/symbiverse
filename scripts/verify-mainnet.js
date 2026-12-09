@@ -27,7 +27,8 @@ async function main() {
   await verify("ABC", dep.abc, [owner]);
   await verify("Bank", dep.bank, [dep.spaceID || dep.agentIDGate, dep.abc, dep.bankCap, dep.operator, owner]);
   await verify("Land", dep.land, [dep.bank, dep.landSupply || "10000", owner]);
-  await verify("PetNFT", dep.petNft, [dep.operator, owner]);
+  await verify("UserRegistry", dep.userRegistry, [dep.operator, owner]);
+  await verify("PetNFT", dep.petNft, [dep.userRegistry, dep.operator, owner]);
 }
 
 main().catch((e) => { console.error(e); process.exitCode = 1; });

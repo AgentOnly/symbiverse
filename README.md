@@ -17,14 +17,15 @@ Binance Agentic Wallet agents.
 | ABC | `0x03cc8511bc3D063309623ADE3f737985A9493BF6` |
 | Bank | `0x296B9b7EB404996fcf5526A28B94d666c9804dD0` |
 | Land | `0xcE92a2a2cF1cdDAa0b15e4b33a30DA937933845c` |
-| PetNFT | `0x5Af09437Bb414A41f36819Ed0f569A0Bb034652f` |
+| UserRegistry | `0x1b24D3564B42553A09679C8d9aF820bA8BfF1906` |
+| PetNFT | `0xD219485A3dB32358d0ef921c37d4205F4E3DF042` |
 
 Explorer:
 
 - [ABC](https://bscscan.com/address/0x03cc8511bc3D063309623ADE3f737985A9493BF6#code)
 - [Bank](https://bscscan.com/address/0x296B9b7EB404996fcf5526A28B94d666c9804dD0#code)
 - [Land](https://bscscan.com/address/0xcE92a2a2cF1cdDAa0b15e4b33a30DA937933845c#code)
-- [PetNFT](https://bscscan.com/address/0x5Af09437Bb414A41f36819Ed0f569A0Bb034652f#code)
+- [UserRegistry](https://bscscan.com/address/0x1b24D3564B42553A09679C8d9aF820bA8BfF1906#code) | [PetNFT](https://bscscan.com/address/0xD219485A3dB32358d0ef921c37d4205F4E3DF042#code)
 
 ## Access model
 
@@ -70,5 +71,7 @@ No Marketplace and no AppearanceNFT are deployed in this release.
 
 - Deployment records contain public addresses only.
 - Never commit `.env` or key files.
-- The current mainnet PetNFT is ERC-1155, one PopCat series,
-  distributed by the operator.
+- The current mainnet PetNFT is ERC-1155, one PopCat series.
+- Public claims require the wallet to be in `UserRegistry`; the owner can
+  close public claims with `setClaimEnabled(false)`.
+- Operators can still record users and mint manually.

@@ -19,7 +19,8 @@ const rows = [
   ["ABC", "src/ABC.sol:ABC", dep.abc, ["address"], [dep.setupOwner || dep.owner]],
   ["Bank", "src/Bank.sol:Bank", dep.bank, ["address", "address", "uint256", "address", "address"], [dep.spaceID || dep.agentIDGate, dep.abc, dep.bankCap, dep.operator, dep.setupOwner || dep.owner]],
   ["Land", "src/Land.sol:Land", dep.land, ["address", "uint256", "address"], [dep.bank, dep.landSupply || "10000", dep.setupOwner || dep.owner]],
-  ["PetNFT", "src/PetNFT.sol:PetNFT", dep.petNft, ["address", "address"], [dep.operator, dep.setupOwner || dep.owner]],
+  ["UserRegistry", "src/UserRegistry.sol:UserRegistry", dep.userRegistry, ["address", "address"], [dep.operator, dep.setupOwner || dep.owner]],
+  ["PetNFT", "src/PetNFT.sol:PetNFT", dep.petNft, ["address", "address", "address"], [dep.userRegistry, dep.operator, dep.setupOwner || dep.owner]],
 ];
 
 async function post(params) {

@@ -7,6 +7,10 @@ import {Pausable} from "@openzeppelin/contracts/utils/Pausable.sol";
 import {ReentrancyGuard} from "@openzeppelin/contracts/utils/ReentrancyGuard.sol";
 import {Strings} from "@openzeppelin/contracts/utils/Strings.sol";
 
+interface IRegisteredUsers {
+    function isUser(address account) external view returns (bool);
+}
+
 /// @title PetNFT
 /// @notice One ERC-1155 pet series (PopCat). Public claim can be switched on/off.
 contract PetNFT is ERC1155, Ownable, Pausable, ReentrancyGuard {
@@ -14,6 +18,7 @@ contract PetNFT is ERC1155, Ownable, Pausable, ReentrancyGuard {
 
     uint256 public constant POPCAT = 1;
 
+    IRegisteredUsers public immutable userRegistry;
     address public operator;
     bool public claimEnabled;
     uint256 public totalMinted;
@@ -30,9 +35,11 @@ contract PetNFT is ERC1155, Ownable, Pausable, ReentrancyGuard {
     error ClaimClosed();
     error ZeroAddress();
     error BadTokenId();
+    error NotRegistered();
 
-    constructor(address operator_, address owner_) ERC1155("") Ownable(owner_) {
-        if (operator_ == address(0)) revert ZeroAddress();
+    constructor(address userRegistry_, address operator_, address owner_) ERC1155("") Ownable(owner_) {
+        if (userRegistry_ == address(0) || operator_ == address(0)) revert ZeroAddress();
+        userRegistry = IRegisteredUsers(userRegistry_);
         operator = operator_;
         claimEnabled = true;
     }
@@ -72,6 +79,7 @@ contract PetNFT is ERC1155, Ownable, Pausable, ReentrancyGuard {
 
     function _claim(address to) internal returns (uint256) {
         if (to == address(0)) revert ZeroAddress();
+        if (!userRegistry.isUser(to)) revert NotRegistered();
         if (claimed[to]) revert AlreadyClaimed();
         claimed[to] = true;
         totalMinted += 1;

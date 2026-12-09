@@ -1,0 +1,26 @@
+{
+  "network": "bsc-mainnet",
+  "chainId": 56,
+  "spaceID": "0x60B9262456dE011F7d15a54CdD8c48bAaa8B022F",
+  "owner": "0x909355B9472bB2b5225C2bF0a3fc10601CaCF913",
+  "operator": "0x84F2e0Ed4c2740B8cD599EFE6d42EAAE5f37fA42",
+  "abc": "0x03cc8511bc3D063309623ADE3f737985A9493BF6",
+  "bank": "0x296B9b7EB404996fcf5526A28B94d666c9804dD0",
+  "land": "0xcE92a2a2cF1cdDAa0b15e4b33a30DA937933845c",
+  "petNft": "0xD219485A3dB32358d0ef921c37d4205F4E3DF042",
+  "market": "",
+  "appearance": "",
+  "bankCap": "21000000000000000000000000",
+  "petBaseURI": "https://cdn.symbiverse.fun/pet/",
+  "migratedFrom": {
+    "bank": "0x41baE6924584ee64500FBE22c6Ba963DB1baB223",
+    "land": "0x21A2Ec75F8EEc663C6673261CD743b6A6421D18B",
+    "petNft": "0xb2E709a993e0f5361E1b39B4b98192F4b8D141fc",
+    "agentIDGate": "0x8cdeB24d03eCA3a9A8B252032d2884A9094fF05a"
+  },
+  "deployedAt": "2026-12-09T02:58:35.658Z",
+  "landSupply": "10000",
+  "petNftLegacy": "0x5Af09437Bb414A41f36819Ed0f569A0Bb034652f",
+  "petClaimEnabled": true,
+  "userRegistry": "0x1b24D3564B42553A09679C8d9aF820bA8BfF1906"
+}

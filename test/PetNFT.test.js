@@ -2,12 +2,16 @@ const { expect } = require("chai");
 const { ethers } = require("hardhat");
 
 describe("PetNFT (ERC-1155, public claim)", function () {
-  let pet, owner, operator, alice, bob;
+  let pet, registry, owner, operator, alice, bob;
 
   beforeEach(async function () {
     [owner, operator, alice, bob] = await ethers.getSigners();
+    const R = await ethers.getContractFactory("UserRegistry");
+    registry = await R.deploy(operator.address, owner.address);
+    await registry.connect(operator).record(alice.address);
+    await registry.connect(operator).record(bob.address);
     const Pet = await ethers.getContractFactory("PetNFT");
-    pet = await Pet.deploy(operator.address, owner.address);
+    pet = await Pet.deploy(await registry.getAddress(), operator.address, owner.address);
   });
 
   it("allows anyone to claim once", async function () {
