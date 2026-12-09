@@ -1,0 +1,17 @@
+{
+  "network": "bsc-testnet",
+  "chainId": 97,
+  "deployer": "0x9b928DcDE9525E4e10e31754E126b67f7AC48464",
+  "owner": "0x9b928DcDE9525E4e10e31754E126b67f7AC48464",
+  "operator": "0x9b928DcDE9525E4e10e31754E126b67f7AC48464",
+  "mockAgentID": "0x2F29E59cEdcbc18A85915C50562843B9fF2c7824",
+  "abc": "0xFAA980BFf70B591adA6BfE9d9640695930373d2E",
+  "bank": "0xe9f99537175a793Bf756328A4B240261B3B88fa8",
+  "land": "0xF114FCdfC46EF1dE5B493612664CB35b1F14E1f3",
+  "petNft": "0xeA17DF5b3020463e1Ab7e9011C1cA4Aced4Cb8FF",
+  "petNftBaseURI": "https://cdn.symbiverse.fun/pet/",
+  "market": "",
+  "bankCap": "21000000000000000000000000",
+  "landSupply": "10000",
+  "deployedAt": "2026-12-08T16:49:44.358Z"
+}

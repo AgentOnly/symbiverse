@@ -1,0 +1,10 @@
+{
+  "network": "bscTestnet",
+  "chainId": 97,
+  "agentID": "0x2F29E59cEdcbc18A85915C50562843B9fF2c7824",
+  "petNFT": "0x6748689Be2172ECe7C49B15Df224Be8DFf5d1E60",
+  "minter": "0x9b928DcDE9525E4e10e31754E126b67f7AC48464",
+  "baseURI": "https://cdn.symbiverse.fun/pet/",
+  "owner": "0x9b928DcDE9525E4e10e31754E126b67f7AC48464",
+  "deployedAt": "2026-12-08T16:44:58.912Z"
+}
